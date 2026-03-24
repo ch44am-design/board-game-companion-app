@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleType": "campaign",
+  "id": "breakheart_gate",
+  "name": "Breakheart Gate: The City Without Memory",
+  "setting": {
+    "id": "stanforth_region",
+    "name": "Stanforth and surrounding regions",
+    "tone": [
+      "dark_fantasy",
+      "grim_humour",
+      "criminal_intrigue",
+      "memory_loss",
+      "undead_horror"
+    ],
+    "premise": "A group of characters awaken in and around Stanforth with fragmented memory. The city already contains active factions, criminal conspiracies, undead threats, buried treasure, and unresolved history. The world remembers who they were before they do.",
+    "worldFacts": [
+      {
+        "id": "world_wars",
+        "text": "World wars between Orcs, Elves, Humans, Dwarfs and other races ended in the early era; Krakon and Morag were heroes of that age."
+      },
+      {
+        "id": "moonman_arrival",
+        "text": "Moonman arrived later with an undead army, becoming a Demon God in a later world war."
+      },
+      {
+        "id": "sharp_rock_spire",
+        "text": "Velencia, Avolet and Krakon are linked to the famous battle of Sharp Rock Spire and fragmented personal history."
+      }
+    ],
+    "sourceRefs": [
+      "turn3file0",
+      "turn3file2",
+      "turn3file4"
+    ]
+  },
+  "rulesets": {
+    "coreStats": {
+      "attributes": [
+        "attack",
+        "defence",
+        "movement",
+        "mind",
+        "bodyPoints",
+        "weight",
+        "espMind"
+      ]
+    },
+    "enabledSubsystems": [
+      "law_and_punishment",
+      "memory_recovery",
+      "investigation",
+      "wounds",
+      "economy",
+      "social_reputation",
+      "vampirism",
+      "esp"
+    ],
+    "refs": {
+      "wounds": "wounds_standard",
+      "dwarfGuardPunishments": "dwarf_guard_punishments",
+      "kingsGuardPunishments": "kings_guard_punishments",
+      "esp": "esp_standard"
+    }
+  },
+  "startingState": {
+    "day": 1,
+    "cityState": "tense",
+    "memoryLoss": true,
+    "bankStable": true,
+    "moragAlive": true,
+    "moonmanThreatKnown": false,
+    "investigationStarted": false,
+    "trialUnlocked": false,
+    "bankRobberyOccurred": false,
+    "cruellaMirrorAwakened": false,
+    "undeadEscalation": 0,
+    "factionHeat": {
+      "dwarf_guard": 0,
+      "kings_guard": 0,
+      "ogres": 0,
+      "brawler_gang": 0,
+      "citizens": 0
+    }
+  },
+  "campaignStructure": {
+    "mode": "open_city_state_machine",
+    "acts": [
+      {
+        "id": "awakening",
+        "name": "Awakening in Chains",
+        "summary": "The characters awaken with limited memory, scattered possessions, uncertain loyalties, and immediate exposure to the city and its law."
+      },
+      {
+        "id": "investigation",
+        "name": "Blood in the City",
+        "summary": "The killing of Morag turns the city reactive. Witnesses, guards, ogres, and rivals begin to move."
+      },
+      {
+        "id": "trial_and_intrigue",
+        "name": "Law, Lies, and Leverage",
+        "summary": "The law becomes a weapon. Court, bribery, faction pressure, and false testimony shape outcomes."
+      },
+      {
+        "id": "treasure_and_crime",
+        "name": "Greed Under the Floorboards",
+        "summary": "The buried treasure, bank conspiracy, mirror influence, and gang activity escalate stakes."
+      },
+      {
+        "id": "undead_shadow",
+        "name": "The World Bleeds Through",
+        "summary": "Recovered memory and occult signs reveal the campaign is only the beginning of a larger undead crisis."
+      }
+    ]
+  },
+  "factions": [
+    {
+      "id": "dwarf_guard",
+      "name": "Dwarf Guards",
+      "type": "law",
+      "leaders": ["rumpus"],
+      "traits": ["corrupt", "procedural", "territorial"],
+      "goals": [
+        "control_city_security",
+        "skim_bail_money",
+        "weaken_kings_guard"
+      ],
+      "relationships": [
+        {
+          "targetFactionId": "kings_guard",
+          "type": "rival"
+        }
+      ],
+      "specialRules": [
+        "rotating_positions_hourly",
+        "night_shift_pairs"
+      ]
+    },
+    {
+      "id": "kings_guard",
+      "name": "Kings Guard",
+      "type": "law",
+      "leaders": ["dementrious"],
+      "traits": ["ambitious", "centralizing", "investigative"],
+      "goals": [
+        "replace_dwarf_authority",
+        "control_city_law",
+        "break_brawler_gang"
+      ],
+      "relationships": [
+        {
+          "targetFactionId": "dwarf_guard",
+          "type": "rival"
+        },
+        {
+          "targetFactionId": "brawler_gang",
+          "type": "hostile"
+        }
+      ]
+    },
+    {
+      "id": "ogres",
+      "name": "Ogre Community",
+      "type": "ethnic_power_block",
+      "leaders": ["ogre_biker_sergeant", "morag"],
+      "traits": ["honour_based", "vengeful", "hero_worship"],
+      "goals": [
+        "recover_morag",
+        "avenge_morag_if_slain",
+        "assert_status"
+      ]
+    },
+    {
+      "id": "brawler_gang",
+      "name": "Brawler Gang",
+      "type": "criminal",
+      "leaders": ["gnasher_eight", "grim", "saton"],
+      "traits": ["opportunistic", "violent", "subterranean"],
+      "goals": [
+        "rob_bank",
+        "control_underground_routes",
+        "remove_dementrious",
+        "traffic_bodies_for_deals"
+      ]
+    },
+    {
+      "id": "bank_household",
+      "name": "Scrooge and Cruella Household",
+      "type": "noble_financial",
+      "leaders": ["scrooge", "cruella"],
+      "traits": ["wealthy", "isolated", "decadent", "occult_tainted"],
+      "goals": [
+        "protect_vault",
+        "protect_status",
+        "sustain_cruella_obsession"
+      ]
+    },
+    {
+      "id": "occult_network",
+      "name": "Occult Network",
+      "type": "hidden",
+      "leaders": ["morfus", "xon"],
+      "traits": ["informational", "dangerous", "fragmentary_truth"],
+      "goals": [
+        "reveal_moonman_threat",
+        "recover_artifacts",
+        "manipulate_champions"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "stanforth_city",
+      "name": "Stanforth",
+      "type": "city",
+      "tags": ["law", "trade", "memory_loss_start", "faction_tension"]
+    },
+    {
+      "id": "graveyard",
+      "name": "City Graveyard",
+      "type": "graveyard",
+      "tags": ["vampire_risk", "recovery", "burial", "undead_hook"]
+    },
+    {
+      "id": "pig_inn",
+      "name": "Pig Inn",
+      "type": "inn",
+      "ownerEntityId": "stone_tooth",
+      "tags": ["lodging", "jobs", "music", "rumours", "social_hub"]
+    },
+    {
+      "id": "kings_arms",
+      "name": "Kings Arms",
+      "type": "inn",
+      "ownerEntityId": "club_fist",
+      "tags": ["gang_contacts", "gambling", "double_dealing"]
+    },
+    {
+      "id": "dwarf_guard_house",
+      "name": "Dwarf Guard House",
+      "type": "law",
+      "ownerEntityId": "rumpus",
+      "tags": ["bail", "holding_cells", "map_hook"]
+    },
+    {
+      "id": "kings_guard_house",
+      "name": "Kings Guard House",
+      "type": "law",
+      "ownerEntityId": "dementrious",
+      "tags": ["investigation", "detention", "politics"]
+    },
+    {
+      "id": "royal_bank",
+      "name": "Royal Bank",
+      "type": "bank",
+      "ownerEntityId": "scrooge",
+      "tags": ["vault", "crime_target", "treasure", "law_trigger"]
+    },
+    {
+      "id": "cruella_rooms",
+      "name": "Cruella's Rooms",
+      "type": "private_chambers",
+      "ownerEntityId": "cruella",
+      "tags": ["mirror", "torture", "beauty_obsession", "hidden_treasure"]
+    },
+    {
+      "id": "library_court",
+      "name": "Library and Court",
+      "type": "library",
+      "ownerEntityId": "renty",
+      "tags": ["books", "judgement", "maps", "vampire_lore"]
+    },
+    {
+      "id": "armoury",
+      "name": "Slage's Armoury",
+      "type": "shop",
+      "ownerEntityId": "slage",
+      "tags": ["weapons", "armour", "bank_job_hook"]
+    },
+    {
+      "id": "morfus_house",
+      "name": "Morfus the Magician's House",
+      "type": "magic_shop",
+      "ownerEntityId": "morfus",
+      "tags": ["training", "spells", "moonman_hook"]
+    },
+    {
+      "id": "nobby_jeweller",
+      "name": "Nobby the Jeweller",
+      "type": "shop",
+      "ownerEntityId": "nobby",
+      "tags": ["gems", "valuation", "mine_hook"]
+    },
+    {
+      "id": "brawler_gang_house",
+      "name": "Brawler Gang House",
+      "type": "gang_den",
+      "tags": ["underground_routes", "kidnapping", "bank_job", "criminal_base"]
+    }
+  ],
+  "entities": [
+    {
+      "id": "krakon",
+      "name": "Krakon",
+      "type": "pc_seed",
+      "subtype": "barbarian",
+      "traits": ["violent", "charismatic", "duplicitous", "central_actor"],
+      "memoryFragments": [
+        "hero_of_old_wars",
+        "linked_to_velencia",
+        "linked_to_avolet",
+        "linked_to_simmone"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "gold_ring_krakon",
+          "value": 3
+        }
+      ],
+      "startingClothing": "rags",
+      "startingHooks": [
+        "morag_murder_path",
+        "bank_robbery_path",
+        "trial_path"
+      ]
+    },
+    {
+      "id": "nimbet",
+      "name": "Nimbet",
+      "type": "pc_seed",
+      "subtype": "dwarf",
+      "traits": ["survivor", "complicit", "resourceful", "socially_exploitable"],
+      "memoryFragments": [
+        "owner_of_emerald_mine",
+        "ruler_of_cavern_city",
+        "hidden_treasure_room",
+        "family_of_seven_children"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "hidden_gold_boots",
+          "value": 10
+        }
+      ],
+      "startingHooks": [
+        "morag_murder_path",
+        "gay_dwarf_guard_club",
+        "cavern_city_arc"
+      ]
+    },
+    {
+      "id": "velencia",
+      "name": "Velencia",
+      "type": "pc_seed",
+      "subtype": "elf",
+      "traits": ["intelligent", "injured_by_betrayal", "curious", "musical"],
+      "memoryFragments": [
+        "love_for_krakon",
+        "battle_of_sharp_rock_spire",
+        "defence_lawyer"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "seized_locket_velencia",
+          "value": 2
+        }
+      ],
+      "startingHooks": [
+        "graveyard_incident",
+        "cruella_house",
+        "legal_defence_path"
+      ]
+    },
+    {
+      "id": "aviolet",
+      "name": "Avolet",
+      "type": "pc_seed",
+      "subtype": "elf",
+      "traits": ["watchful", "accusable", "linked_to_family_magic", "treasure_seeker"],
+      "memoryFragments": [
+        "older_sister_lamont",
+        "special_weapon",
+        "failed_spell_connection"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "broach_aviolet",
+          "value": 2
+        }
+      ],
+      "startingHooks": [
+        "false_accusation_path",
+        "treasure_house_path",
+        "sister_ghost_path"
+      ]
+    },
+    {
+      "id": "jaomi",
+      "name": "Jaomi",
+      "type": "pc_seed",
+      "subtype": "sorceress",
+      "traits": ["magical", "performer", "memory_sensitive"],
+      "memoryFragments": [
+        "brother_tollo",
+        "witch_lord",
+        "moonman_name"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "garnet_bracelet_jaomi",
+          "value": 5
+        }
+      ],
+      "startingHooks": [
+        "pig_inn_job",
+        "letter_path",
+        "occult_reveal_path"
+      ]
+    },
+    {
+      "id": "elona",
+      "name": "Elona",
+      "type": "pc_seed",
+      "subtype": "human",
+      "traits": ["practical", "social", "targeted", "treasure_linked"],
+      "memoryFragments": [
+        "owned_house_in_damascus",
+        "buried_emeralds",
+        "buried_rubies_and_gold"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "single_earring_elona",
+          "value": 1
+        }
+      ],
+      "startingHooks": [
+        "graveyard_attack",
+        "cruella_house_path",
+        "beauty_threat_path"
+      ]
+    },
+    {
+      "id": "razzor",
+      "name": "Razzor",
+      "type": "pc_seed",
+      "subtype": "human",
+      "traits": ["legally_minded", "personal_tragedy", "pressured"],
+      "memoryFragments": [
+        "wife_sabrina",
+        "son_taz",
+        "prosecution_lawyer"
+      ],
+      "startingPossessions": [
+        {
+          "itemId": "gold_tooth_razzor",
+          "value": 1
+        }
+      ],
+      "startingHooks": [
+        "forbious_deal",
+        "family_claim_path",
+        "mine_map_path"
+      ]
+    },
+    {
+      "id": "toloo",
+      "name": "Toloo",
+      "type": "pc_seed",
+      "subtype": "human",
+      "traits": ["half_aware", "warning_bearer"],
+      "startingHooks": [
+        "memory_fragment_path"
+      ]
+    },
+    {
+      "id": "hitol",
+      "name": "Hitol",
+      "type": "pc_seed",
+      "subtype": "human",
+      "traits": ["fragile", "doomed"],
+      "startingPossessions": [
+        {
+          "itemId": "ring_hitol",
+          "value": 1
+        }
+      ],
+      "startingHooks": [
+        "suicide_path",
+        "ring_symbol_path"
+      ]
+    },
+    {
+      "id": "morag",
+      "name": "Morag",
+      "type": "pc_seed",
+      "subtype": "orc_or_ogre_hero",
+      "traits": ["heroic_symbol", "victim", "faction_pivot"],
+      "startingPossessions": [
+        {
+          "itemId": "ogre_emblem_buttons",
+          "value": 25
+        }
+      ],
+      "startingHooks": [
+        "murder_victim_path",
+        "resurrection_path"
+      ]
+    },
+    {
+      "id": "dementrious",
+      "name": "Dementrious",
+      "type": "npc",
+      "subtype": "captain_of_guard",
+      "factionId": "kings_guard",
+      "traits": ["ambitious", "political", "investigative"],
+      "goals": [
+        "remove_dwarfs",
+        "control_city",
+        "break_brawler_gang"
+      ]
+    },
+    {
+      "id": "rumpus",
+      "name": "Rumpus",
+      "type": "npc",
+      "subtype": "guard_sergeant",
+      "factionId": "dwarf_guard",
+      "traits": ["corrupt", "hard", "territorial"],
+      "goals": [
+        "keep_skimming_money",
+        "frame_rivals",
+        "sell_old_map"
+      ]
+    },
+    {
+      "id": "morfus",
+      "name": "Morfus the Magician",
+      "type": "npc",
+      "subtype": "mage_teacher",
+      "factionId": "occult_network",
+      "traits": ["scholarly", "secretive", "apocalyptic_awareness"],
+      "goals": [
+        "find_ismal",
+        "kill_moonman",
+        "recruit_worthy_helpers"
+      ]
+    },
+    {
+      "id": "scrooge",
+      "name": "Scrooge",
+      "type": "npc",
+      "subtype": "banker",
+      "factionId": "bank_household",
+      "traits": ["counting_obsessed", "timid", "status_bound"],
+      "goals": [
+        "protect_bank",
+        "manage_payroll",
+        "avoid_disgrace"
+      ]
+    },
+    {
+      "id": "cruella",
+      "name": "Cruella",
+      "type": "npc",
+      "subtype": "banker_wife",
+      "factionId": "bank_household",
+      "traits": ["beautiful", "mad", "vain", "mirror_bound", "socially_cruel"],
+      "goals": [
+        "preserve_beauty",
+        "humiliate_rivals",
+        "obey_or_feed_the_mirror"
+      ]
+    },
+    {
+      "id": "mortisha",
+      "name": "Mortisha",
+      "type": "npc",
+      "subtype": "visitor",
+      "factionId": "bank_household",
+      "traits": ["cruel", "competitive", "sleuth_like"],
+      "goals": [
+        "prove_superiority",
+        "amplify_social_conflict"
+      ]
+    },
+    {
+      "id": "xon",
+      "name": "Xon",
+      "type": "npc",
+      "subtype": "mirror_demon",
+      "factionId": "occult_network",
+      "traits": ["manipulative", "informative", "untrustworthy", "amused_by_suffering"],
+      "goals": [
+        "influence_champions",
+        "spread_chaos",
+        "survive_through_objects"
+      ]
+    },
+    {
+      "id": "stone_tooth",
+      "name": "Stone Tooth",
+      "type": "npc",
+      "subtype": "innkeeper",
+      "traits": ["pragmatic", "resentful", "for_sale"],
+      "goals": [
+        "sell_the_pig_inn",
+        "hurt_dementrious_before_leaving"
+      ]
+    },
+    {
+      "id": "club_fist",
+      "name": "Club Fist",
+      "type": "npc",
+      "subtype": "innkeeper",
+      "traits": ["connected", "opportunistic", "gang_aligned"],
+      "goals": [
+        "control_the_brawler_gang",
+        "use_dementrious_against_rivals"
+      ]
+    },
+    {
+      "id": "slage",
+      "name": "Slage of the Armoury",
+      "type": "npc",
+      "subtype": "armourer",
+      "traits": ["cash_strapped", "practical", "criminally_tempted"],
+      "goals": [
+        "rob_bank",
+        "escape_debt"
+      ]
+    },
+    {
+      "id": "forbious",
+      "name": "Forbious the Money Lender",
+      "type": "npc",
+      "subtype": "money_lender",
+      "traits": ["predatory", "scheming", "domestic_threat"],
+      "goals": [
+        "control_debtors",
+        "replace_scrooge",
+        "remove_razzor"
+      ]
+    },
+    {
+      "id": "renty",
+      "name": "Renty the Librarian",
+      "type": "npc",
+      "subtype": "judge_and_librarian",
+      "traits": ["bookish", "transactional", "judicial"],
+      "goals": [
+        "buy_maps",
+        "retain_court_power",
+        "sell_knowledge"
+      ]
+    },
+    {
+      "id": "nobby",
+      "name": "Nobby the Jeweller",
+      "type": "npc",
+      "subtype": "jeweller",
+      "traits": ["commercial", "curious", "connected_to_secret_mine"],
+      "goals": [
+        "buy_gems_cheap",
+        "follow_mine_hooks",
+        "profit_from_memory_loss"
+      ]
+    },
+    {
+      "id": "suckerella",
+      "name": "Suckerella",
+      "type": "npc",
+      "subtype": "vampire",
+      "traits": ["seductive", "dangerous", "persistent"],
+      "goals": [
+        "feed",
+        "draw_targets_into_graveyard_or_coffin_paths"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ogre_emblem_buttons",
+      "name": "Ogre Emblem Buttons",
+      "type": "treasure",
+      "value": 25,
+      "tags": ["identity", "faction_claim", "evidence"]
+    },
+    {
+      "id": "seized_locket_velencia",
+      "name": "Velencia's Locket",
+      "type": "treasure",
+      "value": 2,
+      "tags": ["identity", "seized_property", "memory_hook"]
+    },
+    {
+      "id": "gold_ring_krakon",
+      "name": "Krakon's Gold Ring",
+      "type": "treasure",
+      "value": 3
+    },
+    {
+      "id": "broach_aviolet",
+      "name": "Avolet's Broach",
+      "type": "treasure",
+      "value": 2
+    },
+    {
+      "id": "hidden_gold_boots",
+      "name": "Gold in Nimbet's Boots",
+      "type": "treasure",
+      "value": 10,
+      "tags": ["hidden", "survival_start"]
+    },
+    {
+      "id": "single_earring_elona",
+      "name": "Elona's Single Earring",
+      "type": "treasure",
+      "value": 1
+    },
+    {
+      "id": "ring_hitol",
+      "name": "Hitol's Ring",
+      "type": "quest_item",
+      "value": 1,
+      "tags": ["key_shape", "symbolic", "mystery"]
+    },
+    {
+      "id": "gold_tooth_razzor",
+      "name": "Razzor's Gold Tooth",
+      "type": "treasure",
+      "value": 1
+    },
+    {
+      "id": "garnet_bracelet_jaomi",
+      "name": "Jaomi's Garnet Bracelet",
+      "type": "treasure",
+      "value": 5
+    },
+    {
+      "id": "dorlean_bag",
+      "name": "Dorlean Bag",
+      "type": "magic_item",
+      "tags": ["endless_storage", "loot_amplifier"]
+    },
+    {
+      "id": "vampire_vial_laxative",
+      "name": "Fake Vampire Vial",
+      "type": "consumable",
+      "tags": ["misleading", "comic", "alchemy"]
+    }
+  ],
+  "services": [
+    {
+      "id": "morfus_training",
+      "providerEntityId": "morfus",
+      "type": "magic_training",
+      "offers": [
+        "gem_conversion_skills",
+        "spell_purchase",
+        "potions"
+      ]
+    },
+    {
+      "id": "pig_inn_lodging",
+      "providerEntityId": "stone_tooth",
+      "type": "lodging_food",
+      "offers": [
+        "room",
+        "food",
+        "drink",
+        "music_work"
+      ]
+    },
+    {
+      "id": "armoury_sales",
+      "providerEntityId": "slage",
+      "type": "weapons_and_armour",
+      "offers": [
+        "weapons",
+        "armour",
+        "crossbows",
+        "bolts",
+        "traps"
+      ]
+    },
+    {
+      "id": "library_knowledge",
+      "providerEntityId": "renty",
+      "type": "knowledge",
+      "offers": [
+        "book_reading",
+        "judgement",
+        "map_fragment_context",
+        "vampire_lore"
+      ]
+    },
+    {
+      "id": "nobby_jewellery",
+      "providerEntityId": "nobby",
+      "type": "gem_trade",
+      "offers": [
+        "buy_gems",
+        "cut_large_stones",
+        "sell_jewellery_context"
+      ]
+    },
+    {
+      "id": "forbious_loans",
+      "providerEntityId": "forbious",
+      "type": "finance",
+      "offers": [
+        "high_interest_loans",
+        "coercive_deals",
+        "mine_map_bargains"
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "memory_failed_spell",
+      "type": "memory",
+      "text": "The memory loss was caused by a spell going wrong.",
+      "unlocks": [
+        "thread.failed_spell",
+        "thread.moonman_shadow"
+      ]
+    },
+    {
+      "id": "morag_room_witnesses",
+      "type": "evidence",
+      "text": "Witnesses saw three enter the rented room and only two leave.",
+      "unlocks": [
+        "quest.morag_murder_case",
+        "event.aviolet_false_accusation_possible"
+      ]
+    },
+    {
+      "id": "house_buried_treasure",
+      "type": "memory",
+      "text": "Treasure is buried beneath Elona's old house, now tied to Cruella's property line and hidden access.",
+      "unlocks": [
+        "thread.cruella_treasure",
+        "quest.house_underfloor_raid"
+      ]
+    },
+    {
+      "id": "moonman_name",
+      "type": "memory",
+      "text": "Moonman is a real historical threat tied to undead domination.",
+      "unlocks": [
+        "thread.moonman_shadow",
+        "npc.morfus_more_open"
+      ]
+    },
+    {
+      "id": "hitol_ring_marking",
+      "type": "mystery",
+      "text": "Hitol's ring bears a deep design as if inserted into something.",
+      "unlocks": [
+        "quest.ring_socket_mystery"
+      ]
+    },
+    {
+      "id": "cavern_city_memory",
+      "type": "memory",
+      "text": "Nimbet once ruled Cavern City and knows of treasure and a thing called an Imbaldo.",
+      "unlocks": [
+        "campaign.cavern_city"
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "id": "morag_murder",
+      "name": "The Murder of Morag",
+      "type": "investigation",
+      "state": "dormant_at_start",
+      "stages": [
+        "murder",
+        "witness_statements",
+        "guard_investigation",
+        "arrests",
+        "trial_or_coverup",
+        "ogre_retribution"
+      ]
+    },
+    {
+      "id": "bank_robbery",
+      "name": "The Royal Bank Job",
+      "type": "crime",
+      "state": "latent",
+      "stages": [
+        "pressure_builds",
+        "inside_job_or_disguise",
+        "robbery",
+        "search_warrant",
+        "framing_or_escape"
+      ]
+    },
+    {
+      "id": "cruella_mirror",
+      "name": "Cruella and the Mirror",
+      "type": "horror_social",
+      "state": "latent",
+      "stages": [
+        "rumours",
+        "house_entry",
+        "mirror_contact",
+        "obsession_or_resistance",
+        "demon_bargain"
+      ]
+    },
+    {
+      "id": "memory_return",
+      "name": "Fragments of the Former World",
+      "type": "memory",
+      "state": "active",
+      "stages": [
+        "personal_fragments",
+        "shared_history",
+        "failed_spell",
+        "apocalypse_context"
+      ]
+    },
+    {
+      "id": "moonman_shadow",
+      "name": "The Shadow of Moonman",
+      "type": "meta_plot",
+      "state": "hidden",
+      "stages": [
+        "name_recognized",
+        "threat_acknowledged",
+        "morfus_recruitment",
+        "transition_to_next_campaign"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "arrival_breakheart_gate",
+      "name": "Awaken in Breakheart Gate",
+      "type": "intro",
+      "objectives": [
+        "discover_name_or_identity_fragment",
+        "secure_basic_food_or_lodging",
+        "avoid_immediate_law_or_monster_threat"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "morag_murder_case",
+      "name": "The Murder of Morag",
+      "type": "investigation",
+      "objectives": [
+        "trace_the_room",
+        "identify_witnesses",
+        "find_weapon_or_key",
+        "redirect_or_confirm_blame"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "graveyard_survival",
+      "name": "Blood in the Graveyard",
+      "type": "survival",
+      "objectives": [
+        "survive_vampire_contact",
+        "recover_body_or_comrade",
+        "learn_city_taboo"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "court_of_renty",
+      "name": "The Court of Renty",
+      "type": "trial",
+      "objectives": [
+        "present_argument",
+        "shape_testimony",
+        "preserve_or_destroy_reputation"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "house_underfloor_raid",
+      "name": "Under Cruella's Floorboards",
+      "type": "heist",
+      "objectives": [
+        "gain_access_to_house",
+        "find_underfloor_cache",
+        "escape_with_loot_or_information"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "royal_bank_robbery",
+      "name": "The Bank Job",
+      "type": "heist",
+      "objectives": [
+        "enter_bank",
+        "reach_safe",
+        "extract_gold",
+        "survive_search_and_accusation"
+      ],
+      "failureStillProgresses": true
+    },
+    {
+      "id": "morfus_revelation",
+      "name": "Morfus and the Failed Spell",
+      "type": "occult",
+      "objectives": [
+        "earn_morfus_trust",
+        "learn_of_moonman",
+        "gain_direction_for_future_campaign"
+      ],
+      "failureStillProgresses": true
+    }
+  ],
+  "events": [
+    {
+      "id": "morag_killed",
+      "type": "world_event",
+      "trigger": {
+        "kind": "state_change",
+        "conditions": [
+          "entity.morag.alive == false"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "set_state",
+          "target": "startingState.investigationStarted",
+          "value": true
+        },
+        {
+          "kind": "set_state",
+          "target": "startingState.factionHeat.ogres",
+          "value": 3
+        },
+        {
+          "kind": "unlock_thread",
+          "value": "morag_murder"
+        },
+        {
+          "kind": "unlock_quest",
+          "value": "morag_murder_case"
+        }
+      ],
+      "narrationHooks": [
+        "A death in a tense city rarely stays private.",
+        "The murder of a figure like Morag changes who feels safe."
+      ]
+    },
+    {
+      "id": "elona_drained_by_suckerella",
+      "type": "character_event",
+      "trigger": {
+        "kind": "location_visit",
+        "conditions": [
+          "actor == elona",
+          "location == graveyard"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "add_status",
+          "target": "entity.elona",
+          "value": "blood_drained"
+        },
+        {
+          "kind": "unlock_quest",
+          "value": "graveyard_survival"
+        }
+      ]
+    },
+    {
+      "id": "aviolet_arrested",
+      "type": "law_event",
+      "trigger": {
+        "kind": "investigation_progress",
+        "conditions": [
+          "quest.morag_murder_case.progress >= 2"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "set_flag",
+          "target": "entity.aviolet.flags.arrested",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "trial_unlocked",
+      "type": "law_event",
+      "trigger": {
+        "kind": "compound",
+        "conditions": [
+          "startingState.investigationStarted == true",
+          "evidence_count >= 2"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "set_state",
+          "target": "startingState.trialUnlocked",
+          "value": true
+        },
+        {
+          "kind": "unlock_quest",
+          "value": "court_of_renty"
+        }
+      ]
+    },
+    {
+      "id": "bank_robbery_occurs",
+      "type": "crime_event",
+      "trigger": {
+        "kind": "player_or_npc_action",
+        "conditions": [
+          "quest.royal_bank_robbery.started == true"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "set_state",
+          "target": "startingState.bankRobberyOccurred",
+          "value": true
+        },
+        {
+          "kind": "set_state",
+          "target": "startingState.factionHeat.kings_guard",
+          "value": 4
+        },
+        {
+          "kind": "set_state",
+          "target": "startingState.factionHeat.brawler_gang",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "cruella_mirror_contact",
+      "type": "occult_event",
+      "trigger": {
+        "kind": "location_interaction",
+        "conditions": [
+          "location == cruella_rooms",
+          "object == xon_mirror"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "set_state",
+          "target": "startingState.cruellaMirrorAwakened",
+          "value": true
+        },
+        {
+          "kind": "unlock_thread",
+          "value": "cruella_mirror"
+        }
+      ]
+    },
+    {
+      "id": "memory_failed_spell_discovered",
+      "type": "revelation",
+      "trigger": {
+        "kind": "clue_discovered",
+        "conditions": [
+          "clue.memory_failed_spell == true"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "unlock_thread",
+          "value": "memory_return"
+        },
+        {
+          "kind": "set_state",
+          "target": "startingState.moonmanThreatKnown",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "campaign_transition_to_cavern_city",
+      "type": "transition",
+      "trigger": {
+        "kind": "clue_and_memory_gate",
+        "conditions": [
+          "clue.cavern_city_memory == true",
+          "startingState.moonmanThreatKnown == true"
+        ]
+      },
+      "effects": [
+        {
+          "kind": "unlock_campaign",
+          "value": "cavern_city"
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "graveyard_vampire_contact",
+      "name": "Suckerella in the Graveyard",
+      "locationId": "graveyard",
+      "type": "horror_encounter",
+      "enemyIds": ["suckerella"],
+      "objectives": [
+        "survive",
+        "retreat_or_rescue",
+        "gain_knowledge_of_vampire_threat"
+      ]
+    },
+    {
+      "id": "guard_detention_scene",
+      "name": "Taken by the Guards",
+      "locationId": "dwarf_guard_house",
+      "type": "social_law_encounter",
+      "objectives": [
+        "pay_bail",
+        "escape_charge",
+        "gain_information",
+        "choose_alignment"
+      ]
+    },
+    {
+      "id": "courtroom_scene",
+      "name": "Trial before Renty",
+      "locationId": "library_court",
+      "type": "social_trial_encounter",
+      "objectives": [
+        "control_narrative",
+        "challenge_evidence",
+        "shift_verdict"
+      ]
+    },
+    {
+      "id": "cruella_house_infiltration",
+      "name": "Cruella's House",
+      "locationId": "cruella_rooms",
+      "type": "social_heist_horror",
+      "objectives": [
+        "gain_entry",
+        "avoid_bodyguards",
+        "access_underfloor_space",
+        "avoid_mirror_corruption"
+      ]
+    },
+    {
+      "id": "bank_heist_scene",
+      "name": "Royal Bank Robbery",
+      "locationId": "royal_bank",
+      "type": "heist",
+      "objectives": [
+        "force_or_open_vault",
+        "extract_gold",
+        "survive_alarm_and_guard_response"
+      ]
+    }
+  ],
+  "narrationRules": {
+    "style": [
+      "dark",
+      "grounded",
+      "tense",
+      "occasionally_blackly_funny"
+    ],
+    "principles": [
+      "Do not narrate outcomes that contradict deterministic state.",
+      "Treat the city as reactive and watchful.",
+      "Escalate consequence through witnesses, factions, law, and rumour.",
+      "Allow failure to move the campaign forward rather than halt it.",
+      "Reveal memory as fragments triggered by place, item, person, or shock."
+    ]
+  },
+  "runtimeStateTemplate": {
+    "party": {
+      "members": [],
+      "gold": 0,
+      "reputation": {
+        "dwarf_guard": 0,
+        "kings_guard": 0,
+        "ogres": 0,
+        "brawler_gang": 0,
+        "citizens": 0
+      },
+      "knownClues": [],
+      "activeStatuses": [],
+      "activeInjuries": []
+    },
+    "entities": {},
+    "locations": {},
+    "quests": {},
+    "threads": {},
+    "flags": {},
+    "eventHistory": []
+  },
+  "implementationNotes": [
+    "Treat diary events as seed canon, not forced linear sequence.",
+    "Players may diverge from diary outcomes; preserve causality, not exact replay.",
+    "Use clue discovery and faction heat to control pacing.",
+    "Keep law systems mechanically distinct between Dwarf Guards and Kings Guard.",
+    "Prepare transition hooks for Cavern City and later Harlots integration."
+  ],
+  "sourceSummary": {
+    "breakheartDiary": "Primary source for sequence, character incidents, memory fragments, arrests, trial, bank robbery, treasure, undead escalation.",
+    "worldHistory": "Used for background myth/history of Krakon, Velencia, Avolet, Morag and Moonman.",
+    "playingDetails": "Used for city systems, law, shops, NPCs, map hooks, occult hooks, banking, and services.",
+    "wounds": "Referenced as external ruleset module."
+  }
+}
